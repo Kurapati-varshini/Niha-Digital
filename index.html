@@ -1045,18 +1045,21 @@
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
         mediaContainer.innerHTML = `
+          <div id="detailVideoLoader" class="absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-[1px] transition-opacity duration-200 pointer-events-none">
+            <div class="w-9 h-9 rounded-full border-3 border-white/30 border-t-blush-400 animate-spin"></div>
+          </div>
           <video
             id="detailPreviewVideo"
             src="${encodeURI(tpl.videoUrl.trim())}"
-            poster="${encodeURI(tpl.imageFile)}"
             class="w-full h-full ${mediaFitClass} bg-black pointer-events-none"
             autoplay
             loop
             muted
             playsinline
             preload="auto"
+            onplaying="const l=document.getElementById('detailVideoLoader'); if(l) l.classList.add('opacity-0');"
             onended="this.currentTime=0; this.play();"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="this.style.display='none'; const l=document.getElementById('detailVideoLoader'); if(l) l.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           ></video>
           <div class="hidden w-full h-full">
             <img
@@ -1105,18 +1108,22 @@
       prefetchTemplateVideo(nextTpl.videoUrl);
     }
 
-    const prefetchedVideos = new Set();
+    const prefetchedVideos = new Map();
     function prefetchTemplateVideo(videoUrl) {
       if (!videoUrl || !videoUrl.trim()) return;
       const encoded = encodeURI(videoUrl.trim());
       if (prefetchedVideos.has(encoded)) return;
-      prefetchedVideos.add(encoded);
 
-      const link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.as = 'video';
-      link.href = encoded;
-      document.head.appendChild(link);
+      // Keep a hidden <video preload="auto"> element in DOM so the browser actively buffers the first frames in memory
+      const hiddenVid = document.createElement('video');
+      hiddenVid.src = encoded;
+      hiddenVid.preload = 'auto';
+      hiddenVid.muted = true;
+      hiddenVid.playsInline = true;
+      hiddenVid.style.display = 'none';
+      document.body.appendChild(hiddenVid);
+      hiddenVid.load();
+      prefetchedVideos.set(encoded, hiddenVid);
     }
 
     function navigateTemplate(direction) {
@@ -1153,10 +1160,12 @@
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
         body.innerHTML = `
+          <div id="modalVideoLoader" class="absolute inset-0 z-10 flex items-center justify-center bg-black/50 pointer-events-none transition-opacity duration-200">
+            <div class="w-9 h-9 rounded-full border-3 border-white/30 border-t-blush-400 animate-spin"></div>
+          </div>
           <video
             id="previewModalVideo"
             src="${encodeURI(tpl.videoUrl.trim())}"
-            poster="${encodeURI(tpl.imageFile)}"
             class="w-full h-full ${mediaFitClass} bg-black"
             autoplay
             loop
@@ -1166,10 +1175,13 @@
           ></video>
         `;
         const vid = document.getElementById('previewModalVideo');
+        const loader = document.getElementById('modalVideoLoader');
         if (vid) {
           vid.loop = true;
           vid.muted = true;
-          vid.load();
+          vid.addEventListener('playing', () => {
+            if (loader) loader.classList.add('opacity-0');
+          }, { once: true });
           vid.addEventListener('canplay', () => {
             vid.play().catch(() => {});
           }, { once: true });
