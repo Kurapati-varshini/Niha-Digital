@@ -1044,34 +1044,32 @@
       const mediaFitClass = isPortrait ? 'object-contain' : 'object-cover';
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
+        const instantSrc = getInstantVideoSrc(tpl.videoUrl);
         mediaContainer.innerHTML = `
-          <div id="detailVideoLoader" class="absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-[1px] transition-opacity duration-200 pointer-events-none">
-            <div class="w-9 h-9 rounded-full border-3 border-white/30 border-t-blush-400 animate-spin"></div>
+          <img
+            id="detailFallbackPoster"
+            src="${encodeURI(tpl.imageFile)}"
+            alt="${tpl.title}"
+            class="absolute inset-0 w-full h-full ${mediaFitClass} z-0"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden absolute inset-0 w-full h-full z-0">
+            ${getTemplateArtworkHTML(tpl.artworkType, true)}
           </div>
           <video
             id="detailPreviewVideo"
-            src="${encodeURI(tpl.videoUrl.trim())}"
-            class="w-full h-full ${mediaFitClass} bg-black pointer-events-none"
+            src="${instantSrc}"
+            class="relative z-10 w-full h-full ${mediaFitClass} opacity-0 transition-opacity duration-150 pointer-events-none"
             autoplay
             loop
             muted
             playsinline
             preload="auto"
-            onplaying="const l=document.getElementById('detailVideoLoader'); if(l) l.classList.add('opacity-0');"
+            onloadeddata="this.classList.remove('opacity-0');"
+            onplaying="this.classList.remove('opacity-0');"
             onended="this.currentTime=0; this.play();"
-            onerror="this.style.display='none'; const l=document.getElementById('detailVideoLoader'); if(l) l.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="this.style.display='none';"
           ></video>
-          <div class="hidden w-full h-full">
-            <img
-              src="${encodeURI(tpl.imageFile)}"
-              alt="${tpl.title}"
-              class="w-full h-full ${mediaFitClass}"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            />
-            <div class="hidden w-full h-full">
-              ${getTemplateArtworkHTML(tpl.artworkType, true)}
-            </div>
-          </div>
         `;
       } else {
         mediaContainer.innerHTML = `
@@ -1097,33 +1095,36 @@
       document.getElementById('homeCatalogView').classList.add('hidden');
       document.getElementById('templateDetailView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      // Force immediate playback & preload adjacent templates for instant Next/Prev switching
-      const detailVid = document.getElementById('detailPreviewVideo');
-      if (detailVid) {
-        detailVid.muted = true;
-        detailVid.play().catch(() => {});
-      }
-      prefetchTemplateVideo(prevTpl.videoUrl);
-      prefetchTemplateVideo(nextTpl.videoUrl);
     }
 
-    const prefetchedVideos = new Map();
+    const prefetchedBlobUrls = new Map();
+    const prefetchInFlight = new Set();
+
+    function getInstantVideoSrc(videoUrl) {
+      if (!videoUrl || !videoUrl.trim()) return '';
+      const encoded = encodeURI(videoUrl.trim());
+      return prefetchedBlobUrls.get(encoded) || encoded;
+    }
+
     function prefetchTemplateVideo(videoUrl) {
       if (!videoUrl || !videoUrl.trim()) return;
       const encoded = encodeURI(videoUrl.trim());
-      if (prefetchedVideos.has(encoded)) return;
+      if (prefetchedBlobUrls.has(encoded) || prefetchInFlight.has(encoded)) return;
 
-      // Keep a hidden <video preload="auto"> element in DOM so the browser actively buffers the first frames in memory
-      const hiddenVid = document.createElement('video');
-      hiddenVid.src = encoded;
-      hiddenVid.preload = 'auto';
-      hiddenVid.muted = true;
-      hiddenVid.playsInline = true;
-      hiddenVid.style.display = 'none';
-      document.body.appendChild(hiddenVid);
-      hiddenVid.load();
-      prefetchedVideos.set(encoded, hiddenVid);
+      prefetchInFlight.add(encoded);
+      fetch(encoded)
+        .then(res => {
+          if (!res.ok) throw new Error('Network response was not ok');
+          return res.blob();
+        })
+        .then(blob => {
+          const blobUrl = URL.createObjectURL(blob);
+          prefetchedBlobUrls.set(encoded, blobUrl);
+        })
+        .catch(() => {})
+        .finally(() => {
+          prefetchInFlight.delete(encoded);
+        });
     }
 
     function navigateTemplate(direction) {
@@ -1159,14 +1160,21 @@
       document.getElementById('previewModalOrderBtn').href = GOOGLE_FORM_URL;
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
+        const instantSrc = getInstantVideoSrc(tpl.videoUrl);
         body.innerHTML = `
-          <div id="modalVideoLoader" class="absolute inset-0 z-10 flex items-center justify-center bg-black/50 pointer-events-none transition-opacity duration-200">
-            <div class="w-9 h-9 rounded-full border-3 border-white/30 border-t-blush-400 animate-spin"></div>
+          <img
+            src="${encodeURI(tpl.imageFile)}"
+            alt="${tpl.title}"
+            class="absolute inset-0 w-full h-full ${mediaFitClass} z-0"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden absolute inset-0 w-full h-full z-0">
+            ${getTemplateArtworkHTML(tpl.artworkType, true)}
           </div>
           <video
             id="previewModalVideo"
-            src="${encodeURI(tpl.videoUrl.trim())}"
-            class="w-full h-full ${mediaFitClass} bg-black"
+            src="${instantSrc}"
+            class="relative z-10 w-full h-full ${mediaFitClass} opacity-0 transition-opacity duration-150"
             autoplay
             loop
             muted
@@ -1175,16 +1183,15 @@
           ></video>
         `;
         const vid = document.getElementById('previewModalVideo');
-        const loader = document.getElementById('modalVideoLoader');
         if (vid) {
           vid.loop = true;
           vid.muted = true;
-          vid.addEventListener('playing', () => {
-            if (loader) loader.classList.add('opacity-0');
-          }, { once: true });
-          vid.addEventListener('canplay', () => {
+          const revealVideo = () => {
+            vid.classList.remove('opacity-0');
             vid.play().catch(() => {});
-          }, { once: true });
+          };
+          vid.addEventListener('loadeddata', revealVideo, { once: true });
+          vid.addEventListener('playing', revealVideo, { once: true });
           vid.addEventListener('ended', () => {
             vid.currentTime = 0;
             vid.play().catch(() => {});
