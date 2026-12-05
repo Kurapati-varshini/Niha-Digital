@@ -969,7 +969,7 @@
     // =========================================================================
     // NAVIGATION BETWEEN HOME CATALOG VIEW & TEMPLATE DETAIL VIEW
     // =========================================================================
-    function showHomeView(category = null) {
+    function showHomeView(category = null, shouldScrollTop = true) {
       if (category) {
         activeCategory = category;
       }
@@ -979,7 +979,9 @@
       updateActiveNavStyles();
       renderCategoryPills();
       renderCatalogGrid();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function getViewingBadgeClass(tpl) {
@@ -1269,7 +1271,7 @@
         const isActive = activeCategory === cat;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => showHomeView(cat);
+        btn.onclick = () => showHomeView(cat, false);
 
         btn.className = isActive
           ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blush-500 text-white shadow-xs shadow-blush-200 transition-all cursor-pointer'
