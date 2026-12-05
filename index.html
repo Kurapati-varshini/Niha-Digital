@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIHA DIGITAL — Personalized Digital Surprises & Memory Websites</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF9FB',
+              100: '#FFEFF4',
+              200: '#FFD9E6',
+              300: '#FFB5CE',
+              400: '#FF84AE',
+              500: '#F25287',
+              600: '#D6346B',
+            },
+            ivory: '#FFFDF9',
+            cocoa: '#2D2026',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #FFF9FB 0%, #FFFDF9 50%, #FFEFF4 100%);
+      color: #2D2026;
+      overflow-x: hidden;
+    }
+
+    /* Subtle floating motion for preview characters & falling petals */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2.5deg); }
+    }
+    .animate-float {
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+
+    @keyframes petalDrift {
+      0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(115%) translateX(18px) rotate(140deg); opacity: 0; }
+    }
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      animation: petalDrift 6s linear infinite;
+    }
+
+    /* Hide scrollbar on horizontal mobile pill strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blush-200 selection:text-blush-600">
+
+  <!-- Responsive Sticky Navigation Header (Desktop Horizontal Nav + Mobile Hamburger Drawer) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-blush-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <!-- Brand Logo (Clicking always returns to Home Catalog) -->
+      <button
+        type="button"
+        onclick="showHomeView('All')"
+        class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
+      >
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden bg-gradient-to-br from-blush-400 to-rose-500 text-white flex items-center justify-center shadow-sm shadow-blush-200 border border-blush-200 group-hover:scale-105 transition-transform shrink-0">
+          <img
+            src="niha.jpg"
+            alt="NIHA DIGITAL Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <i class="fa-solid fa-envelope-open-text text-lg hidden"></i>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cocoa block leading-none">
+            NIHA DIGITAL
+          </span>
+          <span class="text-[11px] sm:text-xs text-gray-500 font-medium block mt-0.5">
+            Digital Surprises & Memory Cards
+          </span>
+        </div>
+      </button>
+
+      <!-- DESKTOP / LAPTOP NAVIGATION BAR (Hidden on mobile < lg) -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Desktop Navigation">
+        <button onclick="showHomeView('All')" data-nav-cat="All" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer">All</button>
+        <button onclick="showHomeView('Anniversary')" data-nav-cat="Anniversary" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Anniversary</button>
+        <button onclick="showHomeView('Surprise')" data-nav-cat="Surprise" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Surprise</button>
+        <button onclick="showHomeView('Love')" data-nav-cat="Love" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Love</button>
+        <button onclick="showHomeView('Birthday')" data-nav-cat="Birthday" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Birthday</button>
+        <button onclick="showHomeView('Apology')" data-nav-cat="Apology" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Apology</button>
+        <button onclick="showHomeView('Scrapbook')" data-nav-cat="Scrapbook" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Scrapbook</button>
+        <button onclick="showHomeView('Wedding')" data-nav-cat="Wedding" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Wedding</button>
+        <span class="h-5 w-px bg-blush-200 mx-1"></span>
+        <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
+          How It Works
+        </a>
+      </nav>
+
+      <!-- Right Actions: Desktop Direct CTA + Mobile Hamburger Button -->
+      <div class="flex items-center gap-2.5">
+        <a
+          id="headerOrderLink"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-blush-500 to-rose-500 hover:from-blush-600 hover:to-rose-600 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm shadow-blush-200 transition-all cursor-pointer"
+        >
+          <span>Order Now</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+        </a>
+
+        <!-- MOBILE HAMBURGER MENU BUTTON (Visible on mobile/tablet < lg) -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-xl bg-blush-50 hover:bg-blush-100 text-cocoa border border-blush-200 flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <i id="hamburgerIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE SLIDE-DOWN DRAWER MENU (Hidden by default, toggled via hamburger) -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-b border-blush-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="selectMobileCategory('All')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blush-50 text-blush-600">All (14)</button>
+        <button type="button" onclick="selectMobileCategory('Anniversary')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Anniversary</button>
+        <button type="button" onclick="selectMobileCategory('Surprise')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Surprise</button>
+        <button type="button" onclick="selectMobileCategory('Love')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Love</button>
+        <button type="button" onclick="selectMobileCategory('Birthday')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Birthday</button>
+        <button type="button" onclick="selectMobileCategory('Apology')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Apology</button>
+        <button type="button" onclick="selectMobileCategory('Scrapbook')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Scrapbook</button>
+        <button type="button" onclick="selectMobileCategory('Wedding')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Wedding</button>
+      </div>
+
+      <div class="pt-2 border-t border-blush-100 flex flex-col gap-2">
+        <a
+          href="#howItWorksSection"
+          onclick="scrollToHowItWorks(event)"
+          class="js-how-it-works-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-cocoa bg-blush-50 hover:bg-blush-100 text-center transition-colors"
+        >
+          How It Works
+        </a>
+        <a
+          id="mobileDrawerOrderLink"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="if(isMobileMenuOpen) toggleMobileMenu();"
+          class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blush-500 to-rose-500 text-center shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Order Custom Surprise Now</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- =====================================================================
+         VIEW 1: HOME CATALOG VIEW
+         ===================================================================== -->
+    <div id="homeCatalogView" class="space-y-8 sm:space-y-10">
+
+      <!-- Hero Banner -->
+      <section class="relative bg-white rounded-3xl border border-blush-200/80 p-6 sm:p-10 shadow-xs overflow-hidden">
+        <!-- Decorative soft glow & floating petals -->
+        <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-blush-100/80 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-rose-100/70 blur-3xl pointer-events-none"></div>
+        <span class="petal text-lg left-[12%] top-0" style="animation-delay: 0s;">🦋</span>
+        <span class="petal text-base left-[48%] top-0" style="animation-delay: 2.2s;">✨</span>
+        <span class="petal text-lg left-[82%] top-0" style="animation-delay: 4s;">🌷</span>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blush-600 bg-blush-50 border border-blush-200 px-3.5 py-1 rounded-full mb-3.5">
+              💌 Handcrafted Digital Memory Websites
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-cocoa leading-tight">
+              Turn Your Memories Into an <span class="text-blush-500 italic">Interactive Surprise</span>
+            </h1>
+            <p class="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">
+              Explore our handcrafted digital surprise templates—from heartfelt wax-sealed envelopes & secret passcodes to cute pastel scrapbooks and traditional wedding invitations. Published as a live, interactive website link or custom edited video delivered within 2 days.
+            </p>
+          </div>
+
+          <!-- Viewing Note Card -->
+          <div class="bg-blush-50/95 border border-blush-200 rounded-2xl p-4 sm:p-5 lg:max-w-sm shrink-0">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white text-blush-500 flex items-center justify-center shadow-xs border border-blush-100 shrink-0">
+                <i class="fa-solid fa-laptop text-lg"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-cocoa">Viewing Note</h2>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  For the richest full-screen animations, please open your website link on a <strong>Laptop or Desktop</strong>. <strong>If a design is made for Mobile View, we'll definitely mention it</strong> on the template!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Sub-Category Filter Strip -->
+      <section aria-label="Sub-category filters">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500">
+            Select Occasion
+          </h2>
+          <span id="catalogCountLabel" class="text-xs font-semibold text-blush-600">
+            Explore Templates
+          </span>
+        </div>
+
+        <div id="categoryPillContainer" class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Category filter pills injected dynamically -->
+        </div>
+      </section>
+
+      <!-- Responsive Template Grid -->
+      <section aria-label="Templates Grid">
+        <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Template cards rendered dynamically -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 2: DEDICATED TEMPLATE DETAIL VIEW (Opens when clicking a card)
+         ===================================================================== -->
+    <div id="templateDetailView" class="hidden space-y-6 sm:space-y-8">
+
+      <!-- Top Back Navigation Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="showHomeView()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-blush-50 text-cocoa font-semibold text-xs sm:text-sm border border-blush-200 shadow-xs transition-all cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left text-blush-500"></i>
+          <span>Back to All Designs</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="detailCounterLabel" class="text-xs font-semibold text-gray-500 bg-white border border-blush-200 px-3 py-1.5 rounded-full">
+            1 / 14
+          </span>
+          <span id="detailBreadcrumbCategory" class="text-xs font-bold uppercase tracking-wider text-blush-600 bg-blush-50 border border-blush-200 px-3.5 py-1.5 rounded-full">
+            Category
+          </span>
+        </div>
+      </div>
+
+      <!-- Side-by-Side on Laptop (lg:grid-cols-12) / Stacked on Mobile -->
+      <div class="bg-white rounded-3xl border border-blush-200/90 p-5 sm:p-8 lg:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+
+          <!-- Left Column (7 cols on Laptop): Auto-Playing Video Preview -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="relative">
+              <div id="detailMediaContainer" class="relative rounded-2xl overflow-hidden border border-blush-200 bg-blush-50 aspect-video shadow-xs mx-auto">
+                <!-- Video or rich animated preview injected dynamically -->
+              </div>
+
+              <!-- Quick Overlay Prev / Next Arrows on Media Frame -->
+              <button
+                type="button"
+                onclick="navigateTemplate(-1)"
+                aria-label="Previous Template"
+                class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-cocoa hover:text-blush-600 shadow-md border border-blush-200 flex items-center justify-center transition-all cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+              </button>
+              <button
+                type="button"
+                onclick="navigateTemplate(1)"
+                aria-label="Next Template"
+                class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-cocoa hover:text-blush-600 shadow-md border border-blush-200 flex items-center justify-center transition-all cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+              </button>
+            </div>
+
+            <!-- Viewing Tip Callout directly beneath the video -->
+            <div id="detailViewingTipBox" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950">
+              <span id="detailViewingTipIcon" class="text-lg shrink-0">🖥️</span>
+              <div>
+                <p id="detailViewingTipTitle" class="font-bold">Viewing Tip for Best Experience</p>
+                <p id="detailViewingTipBody" class="text-amber-900/90 mt-0.5 leading-relaxed">
+                  Open your final personalized link on a <strong>Laptop or Desktop browser</strong> for the smoothest animations and full-screen layout. (If a design is specifically for Mobile View, we'll definitely mention it!)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols on Laptop): Details, Amount, How to Order & Order Now CTA -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div>
+              <!-- Badges Row -->
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="detailCategoryPill" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blush-100 text-blush-600">
+                  Birthday
+                </span>
+                <span id="detailBadgePill" class="hidden text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                  BEST SELLER
+                </span>
+              </div>
+
+              <!-- Title & Price -->
+              <h1 id="detailTitle" class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-tight">
+                Template Title
+              </h1>
+
+              <div class="mt-3 flex flex-wrap items-baseline gap-3">
+                <span id="detailPrice" class="text-3xl font-extrabold text-blush-600">₹99</span>
+                <span id="detailDeliveryBadge" class="text-xs font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
+                  Delivered within 2 days • Published Interactive Website
+                </span>
+              </div>
+
+              <p id="detailDescription" class="text-sm text-gray-600 mt-4 leading-relaxed">
+                Template description goes here.
+              </p>
+            </div>
+
+            <!-- Primary Order Now CTA + Previous / Next Page Navigation -->
+            <div class="pt-2 space-y-3">
+              <a
+                id="detailOrderNowBtn"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blush-500 to-rose-500 hover:from-blush-600 hover:to-rose-600 active:scale-[0.99] text-white font-bold text-base py-4 px-6 rounded-2xl shadow-md shadow-blush-200 transition-all cursor-pointer"
+              >
+                <span id="detailOrderBtnText">Order Now — ₹249</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+
+              <!-- Previous & Next Template Buttons -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="navigateTemplate(-1)"
+                  class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-blush-50/80 hover:bg-blush-100 text-cocoa hover:text-blush-600 font-semibold text-xs sm:text-sm border border-blush-200 transition-all cursor-pointer"
+                >
+                  <i class="fa-solid fa-arrow-left text-blush-500 text-xs"></i>
+                  <span id="prevTemplateLabel" class="truncate">Previous</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTemplate(1)"
+                  class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-blush-50/80 hover:bg-blush-100 text-cocoa hover:text-blush-600 font-semibold text-xs sm:text-sm border border-blush-200 transition-all cursor-pointer"
+                >
+                  <span id="nextTemplateLabel" class="truncate">Next Design</span>
+                  <i class="fa-solid fa-arrow-right text-blush-500 text-xs"></i>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-center text-gray-500">
+                Redirects securely to our official NIHA DIGITAL Google Order Form
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works Section (Always Visible on Home & Detail Views) -->
+    <section id="howItWorksSection" class="bg-white rounded-3xl border border-blush-200 p-6 sm:p-9 shadow-xs mt-8 sm:mt-10">
+      <div class="text-center max-w-xl mx-auto mb-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-blush-500">Simple 3-Step Process</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">How to Order Your Custom Link</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-blush-50/70 rounded-2xl p-5 border border-blush-100 text-center">
+          <div class="w-10 h-10 rounded-full bg-blush-500 text-white font-bold flex items-center justify-center mx-auto mb-3 shadow-xs">1</div>
+          <h3 class="font-bold text-cocoa text-base">Choose & Preview Template</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+            Tap any template card to watch its live video preview and check included features & pricing.
+          </p>
+        </div>
+
+        <div class="bg-blush-50/70 rounded-2xl p-5 border border-blush-100 text-center">
+          <div class="w-10 h-10 rounded-full bg-blush-500 text-white font-bold flex items-center justify-center mx-auto mb-3 shadow-xs">2</div>
+          <h3 class="font-bold text-cocoa text-base">Click Order Now & Fill Form</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+            Submit your names, photos, custom letter, and song choice in our quick Google Order Form.
+          </p>
+        </div>
+
+        <div class="bg-blush-50/70 rounded-2xl p-5 border border-blush-100 text-center">
+          <div class="w-10 h-10 rounded-full bg-blush-500 text-white font-bold flex items-center justify-center mx-auto mb-3 shadow-xs">3</div>
+          <h3 class="font-bold text-cocoa text-base">Receive Published Website Link</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+            Within 2 days, receive your personalized, published website link (or custom mobile video if mentioned) ready to share.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Customer Footer -->
+  <footer class="bg-white border-t border-blush-200 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-3">
+        <div class="w-9 h-9 rounded-xl overflow-hidden bg-gradient-to-br from-blush-400 to-rose-500 text-white flex items-center justify-center border border-blush-200 shrink-0">
+          <img
+            src="niha.jpg"
+            alt="NIHA DIGITAL Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <i class="fa-solid fa-envelope-open-text text-sm hidden"></i>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg text-cocoa block leading-tight">NIHA DIGITAL</span>
+          <p class="text-xs text-gray-500 mt-0.5">Personalized Digital Memory Websites & Animated Surprises</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center sm:items-end gap-1.5 text-xs sm:text-sm text-gray-600">
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button type="button" onclick="showHomeView('All')" class="hover:text-blush-600 transition-colors cursor-pointer">All Templates</button>
+          <span>•</span>
+          <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn hover:text-blush-600 transition-colors cursor-pointer">How It Works</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/niha_digital/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-blush-600 hover:text-blush-500 transition-colors cursor-pointer">
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>@niha_digital</span>
+          </a>
+        </div>
+        <p class="text-xs text-gray-400">&copy; NIHA DIGITAL. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GIPHY-STYLE LOOPING VIDEO PREVIEW MODAL -->
+  <div
+    id="videoPreviewModal"
+    onclick="if(event.target === this) closeVideoPreview()"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div id="previewModalCard" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-blush-200">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-blush-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-blush-500 animate-pulse shrink-0"></span>
+          <h3 id="previewModalTitle" class="font-serif font-bold text-base sm:text-lg text-cocoa truncate">
+            Template Video Preview
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeVideoPreview()"
+          aria-label="Close Preview"
+          class="w-9 h-9 rounded-full bg-blush-50 hover:bg-blush-100 text-cocoa flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="previewModalBody" class="aspect-video bg-black relative overflow-hidden">
+        <!-- Looping GIPHY-style video injected dynamically -->
+      </div>
+
+      <div class="px-5 py-3.5 bg-blush-50/70 flex items-center justify-between gap-3">
+        <span id="previewModalPrice" class="font-extrabold text-cocoa text-base sm:text-lg">₹149</span>
+        <div class="flex items-center gap-2">
+          <a
+            id="previewModalOrderBtn"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blush-500 to-rose-500 text-white shadow-xs hover:from-blush-600 hover:to-rose-600 transition-all cursor-pointer"
+          >
+            <span>Order Now</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONFIGURATION & STORE LOGIC
+       ========================================================================= -->
+  <script>
+    // 1. GOOGLE ORDER FORM LINK:
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header';
+
+    // 2. TEMPLATES CATALOG:
+    const TEMPLATES = [
+      {
+        id: 'anniversary-love-note',
+        title: 'Anniversary Love Note',
+        category: 'Anniversary',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Anniversary Love Note.png',
+        artworkType: 'anniversary-envelope',
+        videoUrl: 'Anniversary.mp4',
+        description: 'A romantic maroon wax-sealed envelope that opens smoothly into a heartfelt letter, paired with "Happy Anniversary My Love" typography and a rose accent.'
+      },
+      {
+        id: 'cute-surprise-box',
+        title: 'Cute Surprise Box',
+        category: 'Surprise',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Cute Surprise Box.png',
+        artworkType: 'cute-surprise-box',
+        videoUrl: 'Lil surprise.mp4',
+        description: 'A soft pastel pink surprise experience featuring a kawaii character peeking out of a gift box with "Are you ready for a cute lil surprise?" and interactive Yes/No prompts.'
+      },
+      {
+        id: 'love-forever-passcode',
+        title: 'Love Forever Passcode',
+        category: 'Love',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Love Forever Passcode.png',
+        artworkType: 'love-passcode',
+        videoUrl: 'Passcode.mp4',
+        description: 'Set against a rich crimson backdrop with your framed couple photo and a custom 4-heart passcode keypad that unlocks your private love story.'
+      },
+      {
+        id: 'floral-best-friend-birthday',
+        title: 'Floral Best Friend Birthday',
+        category: 'Birthday',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Floral Best Friend Birthday.png',
+        artworkType: 'floral-birthday',
+        videoUrl: 'Best Friend.mp4',
+        description: 'A warm vintage floral layout adorned with burgundy roses, ribbons, a framed portrait, "To my Best Friend" note, and a wax-seal style Happy Birthday badge.'
+      },
+      {
+        id: 'pikachu-apology-card',
+        title: 'Pikachu Apology Card',
+        category: 'Apology',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Pikachu Apology Card.png',
+        artworkType: 'pikachu-apology',
+        videoUrl: 'Apology.mp4',
+        description: 'A sweet pastel yellow apology card with an adorable Pikachu illustration, sincere message header, and interactive pink Yes/No action pills.'
+      },
+      {
+        id: 'heart-seal-love-letter',
+        title: 'Heart Seal Love Letter',
+        category: 'Love',
+        price: 99,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Heart Seal Love Letter.png',
+        artworkType: 'heart-seal-letter',
+        videoUrl: 'Love letter.mp4',
+        description: 'Minimal and timeless blush pink aesthetic featuring "A LETTER FOR YOU" and a cream envelope sealed with a delicate pink heart.'
+      },
+      {
+        id: 'pastel-pink-scrapbook',
+        title: 'Pastel Pink Scrapbook',
+        category: 'Scrapbook',
+        price: 99,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Pastel Pink Scrapbook.png',
+        artworkType: 'pastel-scrapbook',
+        videoUrl: 'Scrapbook.mp4',
+        description: 'A dreamy pastel gingham & pink ribbon scrapbook featuring a tilted spiral-bound pink notebook covered in cute photo stickers, flowers, and bunny doodles.'
+      },
+      {
+        id: 'traditional-wedding-invitation',
+        title: 'Traditional Wedding Invitation',
+        category: 'Wedding',
+        price: 219,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Traditional Wedding Invitation.png',
+        artworkType: 'traditional-wedding',
+        videoUrl: 'Traditional Wedding Invitation.mp4',
+        description: 'Grand traditional maroon and gold carved temple doors adorned with mango-leaf & jasmine garlands, brass hanging lamps, and a central wedding invitation plaque.'
+      },
+      {
+        id: 'birthday-invite',
+        title: 'Birthday Invite',
+        category: 'Birthday',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Birthday Invite.png',
+        artworkType: 'floral-birthday',
+        videoUrl: 'Birthday Invite.mp4',
+        description: 'An animated interactive birthday invitation website featuring festive celebration visuals, event date & venue details, custom photos, and background music.'
+      },
+      {
+        id: 'love-express',
+        title: 'Love Express',
+        category: 'Love',
+        price: 149,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Love Express.png',
+        artworkType: 'heart-seal-letter',
+        videoUrl: 'Love Express.mp4',
+        description: 'An interactive love-themed digital surprise featuring sweet animations, custom couple moments, heartfelt notes, and background music.'
+      },
+      {
+        id: 'wedding-invite',
+        title: 'Wedding Invite',
+        category: 'Wedding',
+        price: 219,
+        badge: 'LAPTOP VIEW',
+        imageFile: 'Wedding Invite.png',
+        artworkType: 'traditional-wedding',
+        videoUrl: 'Wedding Invite.mp4',
+        description: 'An interactive digital wedding invitation website featuring festive animations, couple details, event schedule, venue location, and music.'
+      },
+      {
+        id: 'wedding-invitation-card',
+        title: 'Wedding Invitation',
+        category: 'Wedding',
+        price: 219,
+        badge: 'MOBILE VIEW',
+        isMobilePortrait: true,
+        imageFile: 'Wedding Invitation.png',
+        artworkType: 'traditional-wedding',
+        videoUrl: 'Wedding Invitation.mp4',
+        description: 'Designed specifically for Mobile View (9:16 portrait). Features celebratory visuals, couple details, ceremony schedule, venue info, and background music.'
+      },
+      {
+        id: 'wedding-invite-mobile-video',
+        title: 'Wedding Invite (Mobile View Video)',
+        category: 'Wedding',
+        price: 219,
+        badge: 'MOBILE VIEW',
+        isMobilePortrait: true,
+        imageFile: 'Wedding Invite(Mobile View).png',
+        artworkType: 'traditional-wedding',
+        videoUrl: 'Wedding Invite(Mobile View).mp4',
+        description: 'Specifically crafted for Mobile View (9:16 portrait). Delivered as a custom-edited HD shareable wedding video tailored with your couple names, event details, photos, and music.'
+      },
+      {
+        id: 'scrapbook-love',
+        title: 'Scrapbook Love',
+        category: 'Scrapbook',
+        price: 149,
+        badge: 'MOBILE • TABLET • LAPTOP VIEW',
+        isMultiDeviceFlipbook: true,
+        customViewingTip: {
+          icon: '📖',
+          title: 'Multi-Device Flipbook Viewing',
+          body: '<strong>Scrapbook Love</strong> can be seen in <strong>Mobile, Tablet, Laptop/Desktop</strong> (only if you prefer a flipbook)!'
+        },
+        imageFile: 'Scrapbook.png',
+        artworkType: 'pastel-scrapbook',
+        videoUrl: 'Scrapbook Love.mp4',
+        description: 'An interactive love-themed digital scrapbook filled with page-flipping photo memories, sweet captions, stickers, and romantic background music. Can be seen in Mobile, Tablet, Laptop/Desktop (only if you prefer a flipbook).'
+      }
+    ];
+
+    const SUB_CATEGORIES = [
+      'All',
+      'Anniversary',
+      'Surprise',
+      'Love',
+      'Birthday',
+      'Apology',
+      'Scrapbook',
+      'Wedding'
+    ];
+
+    let activeCategory = 'All';
+    let currentTemplateId = null;
+    let isMobileMenuOpen = false;
+
+    function getTemplateArtworkHTML(artworkType, isLarge = false) {
+      const scaleClass = isLarge ? 'scale-105 sm:scale-110' : '';
+
+      switch (artworkType) {
+        case 'anniversary-envelope':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-[#FFFDF9] via-[#FDF6F8] to-[#F9EBF0] flex items-center justify-center p-4 relative overflow-hidden">
+              <div class="flex items-center gap-3 sm:gap-4 ${scaleClass}">
+                <div class="relative w-24 h-16 sm:w-28 sm:h-20 bg-[#7A1024] rounded-md shadow-md flex items-center justify-center border border-[#5D0A1A]">
+                  <div class="w-16 h-12 sm:w-20 sm:h-14 bg-[#FFFDF9] rounded-xs shadow-xs p-1.5 text-[6px] leading-tight text-gray-500 border border-rose-100 -rotate-3">
+                    <div class="w-full h-1 bg-rose-200 rounded mb-1"></div>
+                    <div class="w-4/5 h-1 bg-gray-200 rounded mb-1"></div>
+                    <div class="w-full h-1 bg-gray-200 rounded mb-1"></div>
+                    <div class="w-3/5 h-1 bg-rose-200 rounded"></div>
+                  </div>
+                  <div class="absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#9E1933] border-2 border-[#D4AF37] flex items-center justify-center text-[8px] text-amber-200 shadow">♥</div>
+                </div>
+                <div class="text-left">
+                  <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-indigo-800 uppercase">HAPPY</span>
+                  <span class="block text-[10px] sm:text-xs font-extrabold tracking-wide text-indigo-900 uppercase leading-tight">ANNIVERSARY</span>
+                  <span class="block font-serif italic font-bold text-xs sm:text-sm text-purple-600 mt-0.5">MY LOVE</span>
+                  <span class="inline-block mt-1 text-xs">🌹</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'cute-surprise-box':
+          return `
+            <div class="w-full h-full bg-gradient-to-b from-[#FF9EC7] via-[#FFB6D5] to-[#FF92C2] flex flex-col items-center justify-between p-3.5 text-center relative overflow-hidden">
+              <p class="text-[8px] sm:text-[9px] font-extrabold tracking-wider text-white uppercase drop-shadow-xs">
+                ARE YOU READY FOR A CUTE LIL SURPRISE?
+              </p>
+              <div class="relative flex flex-col items-center my-1 ${scaleClass}">
+                <div class="w-11 h-3.5 bg-[#FF74A4] rounded-t-sm border border-rose-500/40 -rotate-6 mb-0.5 relative">
+                  <span class="absolute -top-2 left-1/2 -translate-x-1/2 text-[10px]">🎀</span>
+                </div>
+                <div class="w-9 h-7 bg-[#FFF9F2] rounded-t-full border border-rose-300 flex flex-col items-center justify-center -mb-1 z-10 shadow-xs">
+                  <div class="flex gap-2 text-[6px] text-cocoa font-bold"><span>•</span><span>•</span></div>
+                  <div class="text-[6px] text-rose-500 leading-none">ω</div>
+                </div>
+                <div class="w-11 h-8 bg-[#FF6B9D] rounded-b-sm border border-rose-500/40 shadow-sm z-20"></div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="px-3 py-0.5 rounded-full bg-white/40 text-white text-[8px] font-bold tracking-wider">YES</span>
+                <span class="px-3 py-0.5 rounded-full bg-white/40 text-white text-[8px] font-bold tracking-wider">NO</span>
+              </div>
+            </div>
+          `;
+
+        case 'love-passcode':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-[#8B0000] via-[#A30000] to-[#6E0000] flex items-center justify-around p-3.5 text-white relative overflow-hidden">
+              <div class="w-20 sm:w-24 bg-white p-1.5 pb-3 rounded-xs shadow-md -rotate-2 ${scaleClass}">
+                <div class="w-full h-14 sm:h-16 bg-gradient-to-b from-amber-100 to-rose-200 flex items-end justify-center overflow-hidden rounded-xs">
+                  <span class="text-2xl sm:text-3xl leading-none">👩‍❤️‍👨</span>
+                </div>
+                <p class="font-serif italic text-[7px] text-rose-700 text-center mt-1 font-semibold">My Love Forever</p>
+              </div>
+              <div class="flex flex-col items-center ${scaleClass}">
+                <span class="text-[8px] sm:text-[9px] font-semibold text-rose-100 mb-1">Enter a passcode</span>
+                <div class="flex gap-1 mb-2 text-[9px] text-rose-200">
+                  <span>🤍</span><span>🤍</span><span>🤍</span><span>🤍</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-[7px] font-bold text-[#8B0000]">
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">1</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">2</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">3</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">4</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">5</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">6</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">7</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">8</span>
+                  <span class="w-4 h-4 rounded-full bg-white flex items-center justify-center">9</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'floral-birthday':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-[#F6EAD7] via-[#EFE0C9] to-[#E5D0B1] flex items-center justify-between p-3.5 relative overflow-hidden">
+              <div class="flex items-center gap-2 ${scaleClass}">
+                <div class="relative w-16 h-20 sm:w-20 sm:h-24 bg-white p-1.5 shadow-md rotate-2 border border-amber-200/80 flex flex-col items-center justify-center">
+                  <div class="w-full h-full bg-stone-100 flex items-center justify-center text-2xl">📸</div>
+                  <span class="absolute -bottom-2 -left-2 text-lg">🥀</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end justify-between h-full py-1 ${scaleClass}">
+                <div class="bg-[#FFFDF8] border border-amber-300/80 px-2.5 py-1 rounded-xs shadow-xs text-center rotate-2">
+                  <span class="block font-serif italic text-[8px] text-amber-900">To my</span>
+                  <span class="block font-serif font-bold text-[9px] text-rose-900">Best Friend</span>
+                </div>
+                <div class="w-14 h-12 rounded-full bg-[#6E1E2A] text-amber-100 flex flex-col items-center justify-center shadow-md border border-amber-300/40 -rotate-3">
+                  <span class="font-serif italic text-[8px] leading-none">Happy</span>
+                  <span class="font-serif font-bold text-[9px] leading-tight">Birthday</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 'pikachu-apology':
+          return `
+            <div class="w-full h-full bg-gradient-to-b from-[#FFF3B0] via-[#FCEB9C] to-[#F9E27D] flex flex-col items-center justify-between p-3.5 text-center relative overflow-hidden">
+              <div class="${scaleClass}">
+                <p class="font-serif italic text-[9px] sm:text-[10px] font-bold text-amber-950">I'm really sorry...</p>
+                <p class="text-[7px] text-amber-900/80">I messed up, and I hope you can forgive me</p>
+              </div>
+              <div class="relative flex flex-col items-center my-0.5 ${scaleClass}">
+                <div class="flex gap-5 -mb-1.5">
+                  <div class="w-2 h-4 bg-yellow-400 rounded-t-full -rotate-12 border-t-4 border-stone-800"></div>
+                  <div class="w-2 h-4 bg-yellow-400 rounded-t-full rotate-12 border-t-4 border-stone-800"></div>
+                </div>
+                <div class="w-11 h-10 bg-yellow-400 rounded-2xl border border-amber-500/40 flex flex-col items-center justify-center shadow-xs">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+                  </div>
+                  <div class="flex items-center gap-3 mt-0.5">
+                    <span class="w-2 h-1.5 rounded-full bg-rose-500"></span>
+                    <span class="text-[7px] text-stone-800 font-bold">ω</span>
+                    <span class="w-2 h-1.5 rounded-full bg-rose-500"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 ${scaleClass}">
+                <span class="px-3 py-1 rounded-md bg-[#F7A8B8] text-rose-950 text-[7px] font-extrabold shadow-xs">FORGIVE ♥</span>
+                <span class="px-3 py-1 rounded-md bg-[#FBC4AB] text-stone-700 text-[7px] font-bold shadow-xs">NOT NOW</span>
+              </div>
+            </div>
+          `;
+
+        case 'heart-seal-letter':
+          return `
+            <div class="w-full h-full bg-gradient-to-b from-[#FFD6E4] via-[#FFC8DC] to-[#FFBAD3] flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+              <span class="text-[9px] sm:text-[10px] font-bold tracking-widest text-rose-600 uppercase mb-2 ${scaleClass}">
+                A LETTER FOR YOU
+              </span>
+              <div class="relative w-28 h-18 sm:w-32 sm:h-20 bg-[#F7E7CE] rounded-sm shadow-md border border-amber-200/80 flex items-center justify-center overflow-hidden ${scaleClass}">
+                <div class="absolute top-0 left-0 right-0 h-10 bg-[#EFE0C4] border-b border-amber-300/70" style="clip-path: polygon(0 0, 50% 100%, 100% 0);"></div>
+                <div class="z-10 w-6 h-6 rounded-full bg-rose-400/20 flex items-center justify-center text-rose-500 text-sm drop-shadow-xs">
+                  💗
+                </div>
+              </div>
+              <span class="font-serif italic text-[8px] text-rose-500 mt-2 ${scaleClass}">
+                Tap on the envelope to read the letter
+              </span>
+            </div>
+          `;
+
+        case 'pastel-scrapbook':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-[#FDE2EC] via-[#E8ECF8] to-[#FCE4EC] flex items-center justify-center p-3.5 relative overflow-hidden">
+              <span class="absolute top-2.5 left-4 text-base">🎀</span>
+              <span class="absolute bottom-2.5 left-4 text-base">🌺</span>
+              <span class="absolute bottom-2.5 right-4 text-sm">🐰🐰</span>
+              <div class="w-24 h-28 sm:w-28 sm:h-32 bg-[#F8BBD0] rounded-r-xl rounded-l-sm shadow-md border-2 border-white -rotate-12 p-2.5 flex flex-col justify-between relative ${scaleClass}">
+                <div class="flex justify-between items-start">
+                  <span class="text-xs">👑</span>
+                  <span class="bg-white/90 text-[6px] font-bold text-rose-600 px-1.5 py-0.5 rounded-xs">Memories</span>
+                </div>
+                <div class="bg-white/85 rounded-md p-1.5 text-center shadow-2xs">
+                  <span class="text-xs block">📔✨</span>
+                  <span class="text-[7px] font-bold text-cocoa block">Scrapbook</span>
+                </div>
+                <div class="flex justify-end text-[10px]">🌸</div>
+              </div>
+            </div>
+          `;
+
+        case 'traditional-wedding':
+        default:
+          return `
+            <div class="w-full h-full bg-gradient-to-b from-[#4A0808] via-[#6B0F0F] to-[#3B0606] flex flex-col items-center justify-center p-3 relative overflow-hidden border-x-8 border-[#D4AF37]">
+              <div class="absolute top-0 left-0 right-0 h-4 bg-gradient-to-r from-emerald-800 via-emerald-600 to-emerald-800 border-b-2 border-amber-300 flex items-center justify-around text-[8px]">
+                <span>🌼</span><span>🍃</span><span>🌺</span><span>🍃</span><span>🌼</span>
+              </div>
+              <span class="absolute top-4 left-2.5 text-sm">🪔</span>
+              <span class="absolute top-4 right-2.5 text-sm">🪔</span>
+              <div class="z-10 bg-[#FFFDF7] border-2 border-[#D4AF37] rounded-lg px-3.5 py-2 text-center shadow-lg mt-2 ${scaleClass}">
+                <span class="block text-[7px] font-bold text-amber-700 tracking-wider uppercase">Wedding Invitation</span>
+                <span class="block font-serif font-bold text-xs sm:text-sm text-[#7A0C0C] leading-tight mt-0.5">
+                  Sri Rama <span class="italic font-normal text-[10px] text-amber-700">weds</span> Sita Devi
+                </span>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-800 text-amber-200 text-[7px] font-bold">
+                  • Open the Invitation •
+                </span>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // Initialize Header Order Links & Navigation Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerOrderLink').href = GOOGLE_FORM_URL;
+      document.getElementById('mobileDrawerOrderLink').href = GOOGLE_FORM_URL;
+      document.getElementById('detailOrderNowBtn').href = GOOGLE_FORM_URL;
+      document.getElementById('previewModalOrderBtn').href = GOOGLE_FORM_URL;
+
+      document.querySelectorAll('.js-how-it-works-btn').forEach(btn => {
+        btn.addEventListener('click', scrollToHowItWorks);
+      });
+
+      renderCategoryPills();
+      renderCatalogGrid();
+    });
+
+    // =========================================================================
+    // MOBILE HAMBURGER MENU DRAWER CONTROLS
+    // =========================================================================
+    function toggleMobileMenu() {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      const drawer = document.getElementById('mobileDrawer');
+      const icon = document.getElementById('hamburgerIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+
+      if (isMobileMenuOpen) {
+        drawer.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectMobileCategory(category) {
+      if (isMobileMenuOpen) {
+        toggleMobileMenu();
+      }
+      showHomeView(category);
+    }
+
+    // =========================================================================
+    // NAVIGATION BETWEEN HOME CATALOG VIEW & TEMPLATE DETAIL VIEW
+    // =========================================================================
+    function showHomeView(category = null) {
+      if (category) {
+        activeCategory = category;
+      }
+
+      document.getElementById('templateDetailView').classList.add('hidden');
+      document.getElementById('homeCatalogView').classList.remove('hidden');
+      updateActiveNavStyles();
+      renderCategoryPills();
+      renderCatalogGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getViewingBadgeClass(tpl) {
+      if (tpl.isMobilePortrait) {
+        return 'bg-blush-600 text-white';
+      }
+      if (tpl.isMultiDeviceFlipbook) {
+        return 'bg-amber-100 text-cocoa border border-amber-300';
+      }
+      return 'bg-yellow-300 text-cocoa border border-yellow-400/70';
+    }
+
+    function openTemplateDetail(templateId) {
+      const currentIndex = TEMPLATES.findIndex(item => item.id === templateId);
+      if (currentIndex === -1) return;
+
+      const tpl = TEMPLATES[currentIndex];
+      currentTemplateId = tpl.id;
+
+      const prevTpl = TEMPLATES[(currentIndex - 1 + TEMPLATES.length) % TEMPLATES.length];
+      const nextTpl = TEMPLATES[(currentIndex + 1) % TEMPLATES.length];
+
+      // Populate Detail View fields
+      document.getElementById('detailCounterLabel').textContent = `${currentIndex + 1} / ${TEMPLATES.length}`;
+      document.getElementById('detailBreadcrumbCategory').textContent = tpl.category;
+      document.getElementById('detailCategoryPill').textContent = tpl.category;
+      document.getElementById('detailTitle').textContent = tpl.title;
+      document.getElementById('detailPrice').textContent = `₹${tpl.price}`;
+      document.getElementById('detailDescription').textContent = tpl.description;
+
+      const badgePill = document.getElementById('detailBadgePill');
+      if (tpl.badge) {
+        badgePill.textContent = tpl.badge;
+        badgePill.className = `text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${getViewingBadgeClass(tpl)}`;
+        badgePill.classList.remove('hidden');
+      } else {
+        badgePill.classList.add('hidden');
+      }
+
+      document.getElementById('prevTemplateLabel').textContent = `Prev: ${prevTpl.title}`;
+      document.getElementById('nextTemplateLabel').textContent = `Next: ${nextTpl.title}`;
+
+      // Render Media (Use 9:16 1080x1920 portrait frame specifically for mobile portrait video)
+      const mediaContainer = document.getElementById('detailMediaContainer');
+      const isPortrait = Boolean(tpl.isMobilePortrait);
+
+      // Update Viewing Tip & Delivery Badge based on whether this design is specifically Mobile View
+      const tipBox = document.getElementById('detailViewingTipBox');
+      const tipIcon = document.getElementById('detailViewingTipIcon');
+      const tipTitle = document.getElementById('detailViewingTipTitle');
+      const tipBody = document.getElementById('detailViewingTipBody');
+      const deliveryBadge = document.getElementById('detailDeliveryBadge');
+
+      if (isPortrait) {
+        tipBox.className = 'bg-blush-50 border border-blush-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-cocoa';
+        tipIcon.textContent = '📱';
+        tipTitle.textContent = 'Mobile View Design';
+        tipBody.innerHTML = 'This template is specifically designed for <strong>Mobile View (9:16 vertical format)</strong> and is delivered as a custom-edited HD video ready to share on WhatsApp & Instagram.';
+        deliveryBadge.textContent = 'Delivered within 2 days • Mobile View HD Video';
+      } else if (tpl.customViewingTip) {
+        tipBox.className = 'bg-blush-50 border border-blush-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-cocoa';
+        tipIcon.textContent = tpl.customViewingTip.icon;
+        tipTitle.textContent = tpl.customViewingTip.title;
+        tipBody.innerHTML = tpl.customViewingTip.body;
+        deliveryBadge.textContent = 'Delivered within 2 days • Mobile, Tablet & Desktop Flipbook';
+      } else {
+        tipBox.className = 'bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950';
+        tipIcon.textContent = '🖥️';
+        tipTitle.textContent = 'Viewing Tip for Best Experience';
+        tipBody.innerHTML = 'Open your final personalized link on a <strong>Laptop or Desktop browser</strong> for the smoothest animations and full-screen layout. (If a design is for Mobile View, we\'ll definitely mention it!)';
+        deliveryBadge.textContent = 'Delivered within 2 days • Published Interactive Website';
+      }
+
+      mediaContainer.className = isPortrait
+        ? 'relative rounded-2xl overflow-hidden border border-blush-200 bg-black aspect-[9/16] max-w-[300px] sm:max-w-[340px] w-full shadow-xs mx-auto'
+        : 'relative rounded-2xl overflow-hidden border border-blush-200 bg-blush-50 aspect-video w-full shadow-xs mx-auto';
+
+      const mediaFitClass = isPortrait ? 'object-contain' : 'object-cover';
+
+      if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
+        mediaContainer.innerHTML = `
+          <video
+            src="${encodeURI(tpl.videoUrl.trim())}"
+            poster="${encodeURI(tpl.imageFile)}"
+            class="w-full h-full ${mediaFitClass} bg-black pointer-events-none"
+            autoplay
+            loop
+            muted
+            playsinline
+            onended="this.currentTime=0; this.play();"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          ></video>
+          <div class="hidden w-full h-full">
+            <img
+              src="${encodeURI(tpl.imageFile)}"
+              alt="${tpl.title}"
+              class="w-full h-full ${mediaFitClass}"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full">
+              ${getTemplateArtworkHTML(tpl.artworkType, true)}
+            </div>
+          </div>
+        `;
+      } else {
+        mediaContainer.innerHTML = `
+          <img
+            src="${encodeURI(tpl.imageFile)}"
+            alt="${tpl.title}"
+            class="w-full h-full ${mediaFitClass}"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-full h-full">
+            ${getTemplateArtworkHTML(tpl.artworkType, true)}
+          </div>
+        `;
+      }
+
+      // Configure Google Form Order Now Link
+      const orderBtn = document.getElementById('detailOrderNowBtn');
+      const orderBtnText = document.getElementById('detailOrderBtnText');
+      orderBtnText.textContent = `Order Now — ₹${tpl.price}`;
+      orderBtn.href = GOOGLE_FORM_URL;
+
+      // Switch Views
+      document.getElementById('homeCatalogView').classList.add('hidden');
+      document.getElementById('templateDetailView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTemplate(direction) {
+      const currentIndex = TEMPLATES.findIndex(item => item.id === currentTemplateId);
+      if (currentIndex === -1) return;
+      const targetIndex = (currentIndex + direction + TEMPLATES.length) % TEMPLATES.length;
+      openTemplateDetail(TEMPLATES[targetIndex].id);
+    }
+
+    function openVideoPreview(event, templateId) {
+      if (event) event.stopPropagation();
+      const tpl = TEMPLATES.find(item => item.id === templateId);
+      if (!tpl) return;
+
+      const isPortrait = Boolean(tpl.isMobilePortrait);
+      const modalCard = document.getElementById('previewModalCard');
+      const body = document.getElementById('previewModalBody');
+
+      if (modalCard) {
+        modalCard.className = isPortrait
+          ? 'bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-blush-200'
+          : 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-blush-200';
+      }
+
+      body.className = isPortrait
+        ? 'aspect-[9/16] max-h-[70vh] mx-auto bg-black relative overflow-hidden'
+        : 'aspect-video bg-black relative overflow-hidden';
+
+      const mediaFitClass = isPortrait ? 'object-contain' : 'object-cover';
+
+      document.getElementById('previewModalTitle').textContent = `${tpl.title} — Preview`;
+      document.getElementById('previewModalPrice').textContent = `₹${tpl.price}`;
+      document.getElementById('previewModalOrderBtn').href = GOOGLE_FORM_URL;
+
+      if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
+        body.innerHTML = `
+          <video
+            id="previewModalVideo"
+            src="${encodeURI(tpl.videoUrl.trim())}"
+            poster="${encodeURI(tpl.imageFile)}"
+            class="w-full h-full ${mediaFitClass} bg-black"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+        `;
+        const vid = document.getElementById('previewModalVideo');
+        if (vid) {
+          vid.loop = true;
+          vid.muted = true;
+          vid.addEventListener('ended', () => {
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+          });
+          vid.play().catch(() => {});
+        }
+      } else {
+        body.innerHTML = `
+          <div class="relative w-full h-full">
+            <img
+              src="${encodeURI(tpl.imageFile)}"
+              alt="${tpl.title}"
+              class="w-full h-full ${mediaFitClass}"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full">
+              ${getTemplateArtworkHTML(tpl.artworkType, true)}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('videoPreviewModal').classList.remove('hidden');
+    }
+
+    function closeVideoPreview() {
+      const modal = document.getElementById('videoPreviewModal');
+      modal.classList.add('hidden');
+      document.getElementById('previewModalBody').innerHTML = '';
+    }
+
+    function scrollToHowItWorks(event) {
+      if (event) event.preventDefault();
+
+      if (isMobileMenuOpen) {
+        toggleMobileMenu();
+      }
+
+      const section = document.getElementById('howItWorksSection');
+      if (!section) return;
+
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // RENDER CATEGORY PILLS & TEMPLATE CARDS
+    // =========================================================================
+    function updateActiveNavStyles() {
+      document.querySelectorAll('.desktop-nav-link').forEach(link => {
+        const cat = link.getAttribute('data-nav-cat');
+        if (cat === activeCategory) {
+          link.className = 'desktop-nav-link px-3 py-2 rounded-xl text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer';
+        } else {
+          link.className = 'desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer';
+        }
+      });
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPillContainer');
+      container.innerHTML = '';
+
+      SUB_CATEGORIES.forEach(cat => {
+        const count = cat === 'All'
+          ? TEMPLATES.length
+          : TEMPLATES.filter(t => t.category === cat).length;
+
+        const isActive = activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => showHomeView(cat);
+
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blush-500 text-white shadow-xs shadow-blush-200 transition-all cursor-pointer'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-gray-700 border border-blush-200 hover:bg-blush-50 hover:text-blush-600 transition-all cursor-pointer';
+
+        btn.innerHTML = `${cat} <span class="ml-1 text-[11px] opacity-85">(${count})</span>`;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('templatesGrid');
+      const countLabel = document.getElementById('catalogCountLabel');
+
+      const filtered = activeCategory === 'All'
+        ? TEMPLATES
+        : TEMPLATES.filter(t => t.category === activeCategory);
+
+      countLabel.textContent = activeCategory === 'All'
+        ? 'Explore Templates'
+        : `Explore ${activeCategory} Templates`;
+
+      grid.innerHTML = '';
+
+      filtered.forEach(tpl => {
+        const card = document.createElement('article');
+        card.onclick = () => openTemplateDetail(tpl.id);
+        card.className = 'bg-white rounded-3xl border border-blush-200/90 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-pointer group';
+
+        const previewBlock = `
+            <div class="relative aspect-video overflow-hidden border-b border-blush-100 bg-blush-50">
+              <img
+                src="${encodeURI(tpl.imageFile)}"
+                alt="${tpl.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full">
+                ${getTemplateArtworkHTML(tpl.artworkType, false)}
+              </div>
+              <span class="absolute top-2.5 left-2.5 z-20 bg-white/95 text-blush-600 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+                ${tpl.category}
+              </span>
+              ${tpl.badge ? `
+                <span class="absolute top-2.5 right-2.5 z-20 ${getViewingBadgeClass(tpl)} text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs">
+                  ${tpl.badge}
+                </span>
+              ` : ''}
+            </div>
+          `;
+
+        card.innerHTML = `
+          <div>
+            ${previewBlock}
+            <div class="p-5">
+              <h3 class="font-serif text-lg font-bold text-cocoa group-hover:text-blush-600 transition-colors leading-snug">
+                ${tpl.title}
+              </h3>
+              <p class="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
+                ${tpl.description}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-1">
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-blush-100">
+              <div class="shrink-0">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold">Amount</span>
+                <span class="text-xl font-extrabold text-cocoa">₹${tpl.price}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="openVideoPreview(event, '${tpl.id}')"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-cocoa bg-blush-100/80 hover:bg-blush-200 px-2.5 py-2 rounded-xl transition-colors cursor-pointer"
+                >
+                  <i class="fa-solid fa-play text-[10px] text-blush-600"></i>
+                  <span>Preview</span>
+                </button>
+
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-blush-600 bg-blush-50 group-hover:bg-blush-500 group-hover:text-white px-3 py-2 rounded-xl transition-colors">
+                  <span>View Details</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
