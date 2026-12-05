@@ -672,7 +672,7 @@
         id: 'engagement-invitation',
         title: 'Engagement',
         category: 'Wedding',
-        price: 119,
+        price: 219,
         badge: 'LAPTOP VIEW',
         imageFile: 'Engagement.png',
         artworkType: 'traditional-wedding',
@@ -919,44 +919,24 @@
 
       renderCategoryPills();
       renderCatalogGrid();
-
-      // Preload first batch of template videos into RAM shortly after page load
-      setTimeout(() => {
-        TEMPLATES.slice(0, 6).forEach((tpl, idx) => {
-          setTimeout(() => prefetchTemplateVideo(tpl.videoUrl), idx * 250);
-        });
-      }, 600);
     });
 
-    // In-memory Blob URL cache so videos play from RAM with zero network/black-screen delay
-    const videoBlobCache = new Map();
-    const videoFetchInFlight = new Map();
+    // Direct streaming URL helper + lightweight metadata prewarm (avoids full-file Blob download lag on mobile)
+    const warmedVideos = new Set();
 
     function getCachedVideoSrc(videoUrl) {
       if (!videoUrl || !videoUrl.trim()) return '';
-      const encoded = encodeURI(videoUrl.trim());
-      return videoBlobCache.get(encoded) || encoded;
+      return encodeURI(videoUrl.trim());
     }
 
     function prefetchTemplateVideo(videoUrl) {
       if (!videoUrl || !videoUrl.trim()) return;
       const encoded = encodeURI(videoUrl.trim());
-      if (videoBlobCache.has(encoded) || videoFetchInFlight.has(encoded)) return;
+      if (warmedVideos.has(encoded)) return;
+      warmedVideos.add(encoded);
 
-      const promise = fetch(encoded)
-        .then(res => (res.ok ? res.blob() : null))
-        .then(blob => {
-          if (blob) {
-            const blobUrl = URL.createObjectURL(blob);
-            videoBlobCache.set(encoded, blobUrl);
-          }
-        })
-        .catch(() => {})
-        .finally(() => {
-          videoFetchInFlight.delete(encoded);
-        });
-
-      videoFetchInFlight.set(encoded, promise);
+      // Warm up DNS/TCP/CDN edge cache with a tiny 64KB range request so playback starts immediately
+      fetch(encoded, { headers: { Range: 'bytes=0-65535' } }).catch(() => {});
     }
 
     // Mobile Hamburger Menu Drawer Toggle
@@ -1057,7 +1037,7 @@
         tipBox.className = 'bg-blush-50 border border-blush-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-cocoa';
         tipIcon.textContent = '📱';
         tipTitle.textContent = 'Mobile View Design';
-        tipBody.innerHTML = 'This template is specifically designed for <strong>Mobile View (9:16 vertical format)</strong> and is delivered as a custom-edited HD video ready to share on Instagram.';
+        tipBody.innerHTML = 'This template is specifically designed for <strong>Mobile View (9:16 vertical format)</strong> and is delivered as a custom-edited HD video ready to share on WhatsApp & Instagram.';
         deliveryBadge.textContent = 'Delivered within 2 days • Mobile View HD Video';
       } else if (tpl.customViewingTip) {
         tipBox.className = 'bg-blush-50 border border-blush-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-cocoa';
@@ -1081,10 +1061,9 @@
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
         const videoSrc = getCachedVideoSrc(tpl.videoUrl);
-        prefetchTemplateVideo(tpl.videoUrl);
         mediaContainer.innerHTML = `
           <div class="relative w-full h-full">
-            <!-- Instant image layer underneath so there is never a black screen -->
+            <!-- Instant image layer underneath while first stream chunk arrives -->
             <img
               src="${encodeURI(tpl.imageFile)}"
               alt="${tpl.title}"
@@ -1093,6 +1072,11 @@
             />
             <div class="hidden absolute inset-0 w-full h-full">
               ${getTemplateArtworkHTML(tpl.artworkType, true)}
+            </div>
+            <!-- Subtle loading indicator in corner while mobile network buffers first frame -->
+            <div id="detailBufferingPill" class="absolute bottom-3 right-3 z-20 bg-white/90 backdrop-blur-xs text-cocoa text-[11px] font-semibold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-blush-500 animate-ping"></span>
+              <span>Loading preview...</span>
             </div>
             <video
               id="detailPreviewVideo"
@@ -1103,10 +1087,10 @@
               muted
               playsinline
               preload="auto"
-              onloadeddata="this.classList.remove('opacity-0'); this.play().catch(()=>{});"
-              onplaying="this.classList.remove('opacity-0');"
+              oncanplay="this.classList.remove('opacity-0'); const p=document.getElementById('detailBufferingPill'); if(p) p.remove(); this.play().catch(()=>{});"
+              onplaying="this.classList.remove('opacity-0'); const p=document.getElementById('detailBufferingPill'); if(p) p.remove();"
               onended="this.currentTime=0; this.play();"
-              onerror="this.style.display='none';"
+              onerror="this.style.display='none'; const p=document.getElementById('detailBufferingPill'); if(p) p.remove();"
             ></video>
           </div>
         `;
@@ -1179,10 +1163,9 @@
 
       if (tpl.videoUrl && tpl.videoUrl.trim() !== '') {
         const videoSrc = getCachedVideoSrc(tpl.videoUrl);
-        prefetchTemplateVideo(tpl.videoUrl);
         body.innerHTML = `
           <div class="relative w-full h-full">
-            <!-- Instant image layer underneath so there is never a black screen -->
+            <!-- Instant image layer underneath while first stream chunk arrives -->
             <img
               src="${encodeURI(tpl.imageFile)}"
               alt="${tpl.title}"
@@ -1191,6 +1174,11 @@
             />
             <div class="hidden absolute inset-0 w-full h-full">
               ${getTemplateArtworkHTML(tpl.artworkType, true)}
+            </div>
+            <!-- Subtle loading indicator in corner while mobile network buffers first frame -->
+            <div id="modalBufferingPill" class="absolute bottom-3 right-3 z-20 bg-white/90 backdrop-blur-xs text-cocoa text-[11px] font-semibold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-blush-500 animate-ping"></span>
+              <span>Loading preview...</span>
             </div>
             <video
               id="previewModalVideo"
@@ -1201,9 +1189,9 @@
               muted
               playsinline
               preload="auto"
-              onloadeddata="this.classList.remove('opacity-0'); this.play().catch(()=>{});"
-              onplaying="this.classList.remove('opacity-0');"
-              onerror="this.style.display='none';"
+              oncanplay="this.classList.remove('opacity-0'); const p=document.getElementById('modalBufferingPill'); if(p) p.remove(); this.play().catch(()=>{});"
+              onplaying="this.classList.remove('opacity-0'); const p=document.getElementById('modalBufferingPill'); if(p) p.remove();"
+              onerror="this.style.display='none'; const p=document.getElementById('modalBufferingPill'); if(p) p.remove();"
             ></video>
           </div>
         `;
