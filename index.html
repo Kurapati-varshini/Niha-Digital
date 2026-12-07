@@ -118,7 +118,7 @@
         <button onclick="showHomeView('Wedding')" data-nav-cat="Wedding" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Wedding</button>
         <button onclick="showHomeView('Naming Ceremony')" data-nav-cat="Naming Ceremony" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Naming Ceremony</button>
         <span class="h-5 w-px bg-blush-200 mx-1 shrink-0"></span>
-        <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
+        <a id="desktopHowItWorksLink" href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
           How It Works
         </a>
       </nav>
@@ -424,7 +424,7 @@
     </div>
 
     <!-- How It Works Section (Always Visible on Home & Detail Views) -->
-    <section id="howItWorksSection" class="bg-white rounded-3xl border border-blush-200 p-6 sm:p-9 shadow-xs mt-8 sm:mt-10">
+    <section id="howItWorksSection" class="scroll-mt-24 sm:scroll-mt-28 bg-white rounded-3xl border border-blush-200 p-6 sm:p-9 shadow-xs mt-8 sm:mt-10">
       <div class="text-center max-w-xl mx-auto mb-7">
         <span class="text-xs font-bold uppercase tracking-wider text-blush-500">Simple 3-Step Process</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">How to Order Your Custom Link</h2>
@@ -1295,10 +1295,19 @@
         toggleMobileMenu();
       }
 
+      const desktopHowLink = document.getElementById('desktopHowItWorksLink');
+      if (desktopHowLink) {
+        desktopHowLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
+      }
+
       const section = document.getElementById('howItWorksSection');
       if (!section) return;
 
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const headerEl = document.querySelector('header');
+      const headerOffset = headerEl ? headerEl.offsetHeight + 16 : 96;
+      const targetY = section.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }
 
     // =========================================================================
