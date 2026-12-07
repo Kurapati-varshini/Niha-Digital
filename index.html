@@ -235,7 +235,7 @@
       </section>
 
       <!-- Horizontal Sub-Category Filter Strip -->
-      <section aria-label="Sub-category filters">
+      <section id="templatesSection" aria-label="Sub-category filters" class="scroll-mt-20 sm:scroll-mt-24">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500">
             Select Occasion
@@ -1019,7 +1019,17 @@
       if (isMobileMenuOpen) {
         toggleMobileMenu();
       }
-      showHomeView(category);
+      showHomeView(category, false);
+      scrollToTemplatesSection();
+    }
+
+    function scrollToTemplatesSection() {
+      const section = document.getElementById('templatesSection');
+      if (!section) return;
+      const headerEl = document.querySelector('header');
+      const headerOffset = headerEl ? headerEl.offsetHeight + 12 : 84;
+      const targetY = section.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }
 
     // =========================================================================
@@ -1367,7 +1377,10 @@
         const isActive = activeCategory === cat;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => showHomeView(cat, false);
+        btn.onclick = () => {
+          showHomeView(cat, false);
+          scrollToTemplatesSection();
+        };
 
         btn.className = isActive
           ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blush-500 text-white shadow-xs shadow-blush-200 transition-all cursor-pointer'
@@ -1375,6 +1388,12 @@
 
         btn.innerHTML = `${cat} <span class="ml-1 text-[11px] opacity-85">(${count})</span>`;
         container.appendChild(btn);
+
+        if (isActive) {
+          requestAnimationFrame(() => {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          });
+        }
       });
     }
 
