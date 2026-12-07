@@ -79,7 +79,7 @@
 
   <!-- Responsive Sticky Navigation Header (Desktop Horizontal Nav + Mobile Hamburger Drawer) -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-blush-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
 
       <!-- Brand Logo (Clicking always returns to Home Catalog) -->
       <button
@@ -106,24 +106,24 @@
         </div>
       </button>
 
-      <!-- DESKTOP / LAPTOP NAVIGATION BAR (Hidden on mobile < lg) -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Desktop Navigation">
-        <button onclick="showHomeView('All')" data-nav-cat="All" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer">All</button>
-        <button onclick="showHomeView('Anniversary')" data-nav-cat="Anniversary" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Anniversary</button>
-        <button onclick="showHomeView('Surprise')" data-nav-cat="Surprise" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Surprise</button>
-        <button onclick="showHomeView('Love')" data-nav-cat="Love" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Love</button>
-        <button onclick="showHomeView('Birthday')" data-nav-cat="Birthday" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Birthday</button>
-        <button onclick="showHomeView('Apology')" data-nav-cat="Apology" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Apology</button>
-        <button onclick="showHomeView('Scrapbook')" data-nav-cat="Scrapbook" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Scrapbook</button>
-        <button onclick="showHomeView('Wedding')" data-nav-cat="Wedding" class="desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Wedding</button>
-        <span class="h-5 w-px bg-blush-200 mx-1"></span>
-        <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
+      <!-- DESKTOP / LAPTOP NAVIGATION BAR (Visible on md/laptop screens 768px+, hidden on mobile phones) -->
+      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-3 overflow-x-auto no-scrollbar" aria-label="Desktop Navigation">
+        <button onclick="showHomeView('All')" data-nav-cat="All" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer">All</button>
+        <button onclick="showHomeView('Anniversary')" data-nav-cat="Anniversary" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Anniversary</button>
+        <button onclick="showHomeView('Surprise')" data-nav-cat="Surprise" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Surprise</button>
+        <button onclick="showHomeView('Love')" data-nav-cat="Love" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Love</button>
+        <button onclick="showHomeView('Birthday')" data-nav-cat="Birthday" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Birthday</button>
+        <button onclick="showHomeView('Apology')" data-nav-cat="Apology" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Apology</button>
+        <button onclick="showHomeView('Scrapbook')" data-nav-cat="Scrapbook" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Scrapbook</button>
+        <button onclick="showHomeView('Wedding')" data-nav-cat="Wedding" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Wedding</button>
+        <span class="h-5 w-px bg-blush-200 mx-1 shrink-0"></span>
+        <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
           How It Works
         </a>
       </nav>
 
       <!-- Right Actions: Desktop Direct CTA + Mobile Hamburger Button -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 shrink-0">
         <a
           id="headerOrderLink"
           href="https://docs.google.com/forms/d/e/1FAIpQLSdNMRWyRgt-3nv8yROn4Pg9RiC3mhAmaWLSpedHubND50zOcw/viewform?usp=header"
@@ -135,24 +135,24 @@
           <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
         </a>
 
-        <!-- MOBILE HAMBURGER MENU BUTTON (Visible on mobile/tablet < lg) -->
+        <!-- MOBILE HAMBURGER MENU BUTTON (Visible ONLY on phones < md) -->
         <button
           id="mobileMenuBtn"
           type="button"
           onclick="toggleMobileMenu()"
           aria-label="Toggle Menu"
           aria-expanded="false"
-          class="lg:hidden w-10 h-10 rounded-xl bg-blush-50 hover:bg-blush-100 text-cocoa border border-blush-200 flex items-center justify-center transition-colors cursor-pointer"
+          class="md:hidden w-10 h-10 rounded-xl bg-blush-50 hover:bg-blush-100 text-cocoa border border-blush-200 flex items-center justify-center transition-colors cursor-pointer"
         >
           <i id="hamburgerIcon" class="fa-solid fa-bars text-base"></i>
         </button>
       </div>
     </div>
 
-    <!-- MOBILE SLIDE-DOWN DRAWER MENU (Hidden by default, toggled via hamburger) -->
-    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-b border-blush-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+    <!-- MOBILE SLIDE-DOWN DRAWER MENU (Hidden on md/laptop screens, toggled via hamburger on mobile) -->
+    <div id="mobileDrawer" class="hidden md:hidden bg-white border-b border-blush-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="selectMobileCategory('All')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blush-50 text-blush-600">All (15)</button>
+        <button type="button" onclick="selectMobileCategory('All')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blush-50 text-blush-600">All (17)</button>
         <button type="button" onclick="selectMobileCategory('Anniversary')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Anniversary</button>
         <button type="button" onclick="selectMobileCategory('Surprise')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Surprise</button>
         <button type="button" onclick="selectMobileCategory('Love')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Love</button>
@@ -186,15 +186,15 @@
   </header>
 
   <!-- MAIN APPLICATION CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-9">
 
     <!-- =====================================================================
          VIEW 1: HOME CATALOG VIEW
          ===================================================================== -->
-    <div id="homeCatalogView" class="space-y-8 sm:space-y-10">
+    <div id="homeCatalogView" class="space-y-8 sm:space-y-9">
 
       <!-- Hero Banner -->
-      <section class="relative bg-white rounded-3xl border border-blush-200/80 p-6 sm:p-10 shadow-xs overflow-hidden">
+      <section class="relative bg-white rounded-3xl border border-blush-200/80 p-6 sm:p-10 lg:px-12 lg:py-11 shadow-xs overflow-hidden">
         <!-- Decorative soft glow & floating petals -->
         <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-blush-100/80 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-rose-100/70 blur-3xl pointer-events-none"></div>
@@ -202,21 +202,21 @@
         <span class="petal text-base left-[48%] top-0" style="animation-delay: 2.2s;">✨</span>
         <span class="petal text-lg left-[82%] top-0" style="animation-delay: 4s;">🌷</span>
 
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-2xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12">
+          <div class="max-w-2xl xl:max-w-3xl">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blush-600 bg-blush-50 border border-blush-200 px-3.5 py-1 rounded-full mb-3.5">
               💌 Handcrafted Digital Memory Websites
             </span>
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-cocoa leading-tight">
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-cocoa leading-tight">
               Turn Your Memories Into an <span class="text-blush-500 italic">Interactive Surprise</span>
             </h1>
             <p class="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">
-              Explore our handcrafted digital surprise templates—from heartfelt wax-sealed envelopes & secret passcodes to cute pastel scrapbooks and traditional wedding invitations. Published as a live, interactive website link or custom edited video delivered within 24 to 48hrs.
+              Explore our handcrafted digital surprise templates—from heartfelt wax-sealed envelopes & secret passcodes to cute pastel scrapbooks and traditional wedding invitations. Published as a live, interactive website link or custom edited video delivered within 24 to 48 hours.
             </p>
           </div>
 
           <!-- Viewing Note Card -->
-          <div class="bg-blush-50/95 border border-blush-200 rounded-2xl p-4 sm:p-5 lg:max-w-sm shrink-0">
+          <div class="bg-blush-50/95 border border-blush-200 rounded-2xl p-4 sm:p-5 lg:w-[370px] xl:w-[400px] shrink-0">
             <div class="flex items-start gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-white text-blush-500 flex items-center justify-center shadow-xs border border-blush-100 shrink-0">
                 <i class="fa-solid fa-laptop text-lg"></i>
@@ -249,9 +249,33 @@
       </section>
 
       <!-- Responsive Template Grid -->
-      <section aria-label="Templates Grid">
-        <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <section aria-label="Templates Grid" class="space-y-6">
+        <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           <!-- Template cards rendered dynamically -->
+        </div>
+
+        <!-- Instagram Reel Custom Request Banner -->
+        <div class="bg-white rounded-2xl border border-blush-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5 text-center sm:text-left">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <i class="fa-brands fa-instagram text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-cocoa text-sm sm:text-base">Saw a reel on Instagram that isn't listed here yet?</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+                Message us <strong>"Template details"</strong> on Instagram <span class="text-blush-600 font-semibold">@niha_digital</span> and we'll send you the preview & order link right away!
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/niha_digital/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blush-50 hover:bg-blush-500 text-blush-600 hover:text-white font-bold text-xs sm:text-sm border border-blush-200 transition-all cursor-pointer"
+          >
+            <i class="fa-brands fa-instagram"></i>
+            <span>DM "Template Details"</span>
+          </a>
         </div>
       </section>
     </div>
@@ -345,7 +369,7 @@
               <div class="mt-3 flex flex-wrap items-baseline gap-3">
                 <span id="detailPrice" class="text-3xl font-extrabold text-blush-600">₹99</span>
                 <span id="detailDeliveryBadge" class="text-xs font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
-                  Delivered within 24 to 48hrs • Published Interactive Website
+                  Delivered within 24 to 48 hours • Published Interactive Website
                 </span>
               </div>
 
@@ -425,7 +449,7 @@
           <div class="w-10 h-10 rounded-full bg-blush-500 text-white font-bold flex items-center justify-center mx-auto mb-3 shadow-xs">3</div>
           <h3 class="font-bold text-cocoa text-base">Receive Published Website Link</h3>
           <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
-            Within 24 to 48hrs, receive your personalized, published website link (or custom mobile video if mentioned) ready to share.
+            Within 24 to 48 hours, receive your personalized, published website link (or custom mobile video if mentioned) ready to share.
           </p>
         </div>
       </div>
@@ -435,7 +459,7 @@
 
   <!-- Clean Customer Footer -->
   <footer class="bg-white border-t border-blush-200 mt-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center justify-center sm:justify-start gap-3">
         <div class="w-9 h-9 rounded-xl overflow-hidden bg-gradient-to-br from-blush-400 to-rose-500 text-white flex items-center justify-center border border-blush-200 shrink-0">
           <img
@@ -626,7 +650,7 @@
         id: 'love-express',
         title: 'Love Express',
         category: 'Love',
-        price: 119,
+        price: 149,
         badge: 'LAPTOP VIEW',
         imageFile: 'Love Express.png',
         artworkType: 'heart-seal-letter',
@@ -672,12 +696,41 @@
         id: 'engagement-invitation',
         title: 'Engagement',
         category: 'Wedding',
-        price: 119,
+        price: 219,
         badge: 'LAPTOP VIEW',
         imageFile: 'Engagement.png',
         artworkType: 'traditional-wedding',
         videoUrl: 'Engagement.mp4',
         description: 'An elegant interactive digital engagement invitation featuring festive celebration animations, couple names, ceremony date & venue details, and romantic background music.'
+      },
+      {
+        id: 'fairytail-wedding',
+        title: 'Fairytail Wedding',
+        category: 'Wedding',
+        price: 219,
+        badge: 'MOBILE & LAPTOP VIEW',
+        isMultiDeviceFlipbook: true,
+        customViewingTip: {
+          icon: '📱💻',
+          title: 'Mobile & Laptop View Compatible',
+          body: '<strong>Fairytail Wedding</strong> works seamlessly on both <strong>Mobile and Laptop/Desktop</strong> screens with smooth scrolling and festive animations!'
+        },
+        imageFile: 'Fairytail Wedding.png',
+        artworkType: 'traditional-wedding',
+        videoUrl: 'Fairytail Wedding.mp4',
+        description: 'A dreamy, royal fairytale wedding invitation website compatible with both Mobile and Laptop views—featuring enchanting animations, couple details, festivities schedule, venue map, and romantic music.'
+      },
+      {
+        id: 'naming-ceremony',
+        title: 'Naming Ceremony',
+        category: 'Surprise',
+        price: 149,
+        badge: 'MOBILE VIEW',
+        isMobilePortrait: true,
+        imageFile: 'Naming Ceremony.png',
+        artworkType: 'cute-surprise-box',
+        videoUrl: 'Naming Ceremony.mp4',
+        description: 'Designed specifically for Mobile View (9:16 portrait). A heartwarming digital Naming Ceremony invitation featuring cute baby animations, event date & venue details, family blessings, and soothing background music.'
       },
       {
         id: 'scrapbook-love',
@@ -1040,19 +1093,19 @@
         tipIcon.textContent = '📱';
         tipTitle.textContent = 'Mobile View Design';
         tipBody.innerHTML = 'This template is specifically designed for <strong>Mobile View (9:16 vertical format)</strong> and is delivered as a custom-edited HD video ready to share on Instagram.';
-        deliveryBadge.textContent = 'Delivered within 24 to 48hrs • Mobile View HD Video';
+        deliveryBadge.textContent = 'Delivered within 24 to 48 hours • Mobile View HD Video';
       } else if (tpl.customViewingTip) {
         tipBox.className = 'bg-blush-50 border border-blush-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-cocoa';
         tipIcon.textContent = tpl.customViewingTip.icon;
         tipTitle.textContent = tpl.customViewingTip.title;
         tipBody.innerHTML = tpl.customViewingTip.body;
-        deliveryBadge.textContent = 'Delivered within 24 to 48hrs • Mobile, Tablet & Desktop Flipbook';
+        deliveryBadge.textContent = 'Delivered within 24 to 48 hours • Multi-Device Ready';
       } else {
         tipBox.className = 'bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950';
         tipIcon.textContent = '🖥️';
         tipTitle.textContent = 'Viewing Tip for Best Experience';
         tipBody.innerHTML = 'Open your final personalized link on a <strong>Laptop or Desktop browser</strong> for the smoothest animations and full-screen layout. (If a design is for Mobile View, we\'ll definitely mention it!)';
-        deliveryBadge.textContent = 'Delivered within 24 to 48hrs • Published Interactive Website';
+        deliveryBadge.textContent = 'Delivered within 24 to 48 hours • Published Interactive Website';
       }
 
       mediaContainer.className = isPortrait
@@ -1252,9 +1305,9 @@
       document.querySelectorAll('.desktop-nav-link').forEach(link => {
         const cat = link.getAttribute('data-nav-cat');
         if (cat === activeCategory) {
-          link.className = 'desktop-nav-link px-3 py-2 rounded-xl text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer';
+          link.className = 'desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer';
         } else {
-          link.className = 'desktop-nav-link px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer';
+          link.className = 'desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer';
         }
       });
     }
