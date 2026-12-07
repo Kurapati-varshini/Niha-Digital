@@ -107,7 +107,7 @@
       </button>
 
       <!-- DESKTOP / LAPTOP NAVIGATION BAR (Visible on md/laptop screens 768px+, hidden on mobile phones) -->
-      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-3 overflow-x-auto no-scrollbar" aria-label="Desktop Navigation">
+      <nav id="desktopNavBar" class="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-3 overflow-x-auto no-scrollbar scroll-smooth" aria-label="Desktop Navigation">
         <button onclick="showHomeView('All')" data-nav-cat="All" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer">All</button>
         <button onclick="showHomeView('Anniversary')" data-nav-cat="Anniversary" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Anniversary</button>
         <button onclick="showHomeView('Surprise')" data-nav-cat="Surprise" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Surprise</button>
@@ -709,7 +709,7 @@
         id: 'fairytail-wedding',
         title: 'Fairytail Wedding',
         category: 'Wedding',
-        price: 299,
+        price: 219,
         badge: 'MOBILE & LAPTOP VIEW',
         isMultiDeviceFlipbook: true,
         customViewingTip: {
@@ -1309,8 +1309,39 @@
         const cat = link.getAttribute('data-nav-cat');
         if (cat === activeCategory) {
           link.className = 'desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold text-blush-600 bg-blush-50 transition-colors cursor-pointer';
+          // Auto-scroll the top nav bar horizontally so right-edge items (like Naming Ceremony) center smoothly
+          link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         } else {
           link.className = 'desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer';
+        }
+      });
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPillContainer');
+      container.innerHTML = '';
+
+      SUB_CATEGORIES.forEach(cat => {
+        const count = cat === 'All'
+          ? TEMPLATES.length
+          : TEMPLATES.filter(t => t.category === cat).length;
+
+        const isActive = activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => showHomeView(cat, false);
+
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blush-500 text-white shadow-xs shadow-blush-200 transition-all cursor-pointer'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-gray-700 border border-blush-200 hover:bg-blush-50 hover:text-blush-600 transition-all cursor-pointer';
+
+        btn.innerHTML = `${cat} <span class="ml-1 text-[11px] opacity-85">(${count})</span>`;
+        container.appendChild(btn);
+
+        if (isActive) {
+          requestAnimationFrame(() => {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          });
         }
       });
     }
