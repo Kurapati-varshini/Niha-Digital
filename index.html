@@ -116,6 +116,7 @@
         <button onclick="showHomeView('Apology')" data-nav-cat="Apology" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Apology</button>
         <button onclick="showHomeView('Scrapbook')" data-nav-cat="Scrapbook" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Scrapbook</button>
         <button onclick="showHomeView('Wedding')" data-nav-cat="Wedding" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Wedding</button>
+        <button onclick="showHomeView('Naming Ceremony')" data-nav-cat="Naming Ceremony" class="desktop-nav-link shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">Naming Ceremony</button>
         <span class="h-5 w-px bg-blush-200 mx-1 shrink-0"></span>
         <a href="#howItWorksSection" onclick="scrollToHowItWorks(event)" class="js-how-it-works-btn shrink-0 px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium text-gray-600 hover:text-blush-600 hover:bg-blush-50/70 transition-colors cursor-pointer">
           How It Works
@@ -160,6 +161,7 @@
         <button type="button" onclick="selectMobileCategory('Apology')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Apology</button>
         <button type="button" onclick="selectMobileCategory('Scrapbook')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Scrapbook</button>
         <button type="button" onclick="selectMobileCategory('Wedding')" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Wedding</button>
+        <button type="button" onclick="selectMobileCategory('Naming Ceremony')" class="col-span-2 text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-700 hover:bg-blush-50">Naming Ceremony</button>
       </div>
 
       <div class="pt-2 border-t border-blush-100 flex flex-col gap-2">
@@ -723,7 +725,7 @@
       {
         id: 'naming-ceremony',
         title: 'Naming Ceremony',
-        category: 'Surprise',
+        category: 'Naming Ceremony',
         price: 149,
         badge: 'MOBILE VIEW',
         isMobilePortrait: true,
@@ -759,7 +761,8 @@
       'Birthday',
       'Apology',
       'Scrapbook',
-      'Wedding'
+      'Wedding',
+      'Naming Ceremony'
     ];
 
     let activeCategory = 'All';
